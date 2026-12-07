@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import { ANALYTICS_CONFIG } from "@/data/siteConfig";
 
 const STORAGE_KEY = "bp_portfolio_analytics_v1";
@@ -78,7 +80,7 @@ export function trackEvent(name, params = {}) {
 }
 
 export function AnalyticsTracker() {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     initAnalytics();

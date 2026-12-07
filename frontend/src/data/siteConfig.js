@@ -1,43 +1,6 @@
 /**
  * Central portfolio configuration for Bhanuprasad L.
- *
- * RESUME DOWNLOAD CONFIGURATION:
- * Paste your public Google Drive resume share link into `RESUME_CONFIG.googleDriveFileUrl` below
- * (for example: "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=sharing").
- * Any standard Google Drive `/file/d/<ID>/view` or `?id=<ID>` URL is automatically normalized
- * into a direct PDF download URL (`https://drive.google.com/uc?export=download&id=<ID>`).
- * When `googleDriveFileUrl` is empty, the button cleanly downloads the bundled verified PDF resume.
  */
-export const RESUME_CONFIG = {
-  googleDriveFileUrl: "",
-  fallbackLocalPdfPath: "/assets/Bhanuprasad_L_Resume.pdf",
-  downloadFileName: "Bhanuprasad_L_Resume.pdf",
-};
-
-/**
- * Resolves either the configured Google Drive direct-download URL or the bundled PDF resume.
- * Never invents placeholder third-party URLs.
- */
-export function getResumeDownloadMeta(config = RESUME_CONFIG) {
-  const raw = (config.googleDriveFileUrl || "").trim();
-  if (!raw) {
-    return {
-      href: `${process.env.PUBLIC_URL || ""}${config.fallbackLocalPdfPath}`,
-      isExternalDrive: false,
-      fileName: config.downloadFileName,
-    };
-  }
-
-  const fileMatch = raw.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  const queryMatch = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  const driveId = fileMatch?.[1] || queryMatch?.[1];
-
-  return {
-    href: driveId ? `https://drive.google.com/uc?export=download&id=${driveId}` : raw,
-    isExternalDrive: true,
-    fileName: config.downloadFileName,
-  };
-}
 
 /**
  * Direct contact links & form delivery configuration.

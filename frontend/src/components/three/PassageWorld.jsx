@@ -1,22 +1,12 @@
-import { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
+"use client";
+
+import { Component, Suspense, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Smartphone } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollToY } from "@/components/shell/Chrome";
 
 gsap.registerPlugin(ScrollTrigger);
-
-export const Platform = ({ p }) => (
-  <span
-    className="f-mono inline-flex items-center gap-2 rounded-full border px-3 py-1"
-    style={{ borderColor: p.theme.acc, color: p.theme.acc }}
-    data-testid={`platform-tag-${p.key}`}
-  >
-    <Smartphone size={12} />
-    {p.mobileBadge || "MOBILE APP"}
-  </span>
-);
 
 class WebGLBoundary extends Component {
   state = { failed: false };
@@ -104,7 +94,7 @@ export const usePassageChoreography = (containerRef) => {
 /**
  * Default architectural CSS 3D perspective fallback background when WebGL is disabled or reduced motion is active.
  */
-export const PassageCssBackdrop = ({ accent = "#D8C08A", bg = "#060709" }) => (
+export const PassageCssBackdrop = ({ accent = "rgb(var(--c-fg))", bg = "rgb(var(--c-page))" }) => (
   <div
     aria-hidden="true"
     data-testid="passage-fallback"
@@ -115,20 +105,20 @@ export const PassageCssBackdrop = ({ accent = "#D8C08A", bg = "#060709" }) => (
       className="absolute inset-y-0 left-0 w-1/2 origin-left opacity-50"
       style={{
         transform: "rotateY(64deg)",
-        background: `linear-gradient(90deg, ${accent}14 0%, transparent 72%)`,
+        background: `linear-gradient(90deg, rgb(var(--c-fg) / 0.08) 0%, transparent 72%)`,
       }}
     />
     <div
       className="absolute inset-y-0 right-0 w-1/2 origin-right opacity-50"
       style={{
         transform: "rotateY(-64deg)",
-        background: `linear-gradient(-90deg, ${accent}14 0%, transparent 72%)`,
+        background: `linear-gradient(-90deg, rgb(var(--c-fg) / 0.08) 0%, transparent 72%)`,
       }}
     />
     <div
       className="absolute inset-0"
       style={{
-        background: `radial-gradient(ellipse at 50% 42%, ${accent}22 0%, transparent 62%)`,
+        background: `radial-gradient(ellipse at 50% 42%, rgb(var(--c-fg) / 0.13) 0%, transparent 62%)`,
       }}
     />
   </div>
@@ -141,8 +131,8 @@ export const PassageCssBackdrop = ({ accent = "#D8C08A", bg = "#060709" }) => (
  */
 export default function PassageWorld({
   waypoints = [],
-  accent = "#D8C08A",
-  bg = "#060709",
+  accent = "rgb(var(--c-fg))",
+  bg = "rgb(var(--c-page))",
   renderScene,
   testid = "passage-world",
   children,
@@ -153,24 +143,28 @@ export default function PassageWorld({
   const hairlineRef = useRef(null);
   const [activeId, setActiveId] = useState(waypoints[0]?.id || "");
   const [failed, setFailed] = useState(false);
-  const [pageVisible, setPageVisible] = useState(() =>
-    typeof document !== "undefined" ? document.visibilityState === "visible" : true,
-  );
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth < 768 : false,
-  );
-  const webglOk = useMemo(() => !reduced && supportsWebGL(), [reduced]);
+  // Browser-only capabilities are resolved after mount so SSR and first client render match.
+  const [pageVisible, setPageVisible] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+  const [webglSupported, setWebglSupported] = useState(false);
+  const webglOk = !reduced && webglSupported;
+
+  useEffect(() => {
+    setWebglSupported(supportsWebGL());
+  }, []);
 
   usePassageChoreography(containerRef);
 
   useEffect(() => {
     const syncVisibility = () => setPageVisible(document.visibilityState === "visible");
+    syncVisibility();
     document.addEventListener("visibilitychange", syncVisibility);
     return () => document.removeEventListener("visibilitychange", syncVisibility);
   }, []);
 
   useEffect(() => {
     const checkMob = () => setIsMobile(window.innerWidth < 768);
+    checkMob();
     window.addEventListener("resize", checkMob);
     return () => window.removeEventListener("resize", checkMob);
   }, []);
@@ -256,14 +250,14 @@ export default function PassageWorld({
       {/* Top subtle scroll progress hairline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 right-0 top-0 z-40 h-[2px] bg-white/5"
+        className="pointer-events-none fixed left-0 right-0 top-0 z-40 h-[2px] bg-fg/5"
       >
         <div
           ref={hairlineRef}
           className="h-full w-full origin-left will-change-transform"
           style={{
             transform: "scaleX(0)",
-            background: `linear-gradient(90deg, ${accent}55 0%, ${accent} 100%)`,
+            background: `linear-gradient(90deg, rgb(var(--c-fg) / 0.33) 0%, ${accent} 100%)`,
           }}
         />
       </div>
@@ -277,7 +271,7 @@ export default function PassageWorld({
                 <div
                   className="absolute inset-0"
                   style={{
-                    background: `radial-gradient(ellipse at 52% 45%, ${accent}1c 0%, ${bg} 72%)`,
+                    background: `radial-gradient(ellipse at 52% 45%, rgb(var(--c-fg) / 0.11) 0%, ${bg} 72%)`,
                   }}
                 />
               }
@@ -295,7 +289,7 @@ export default function PassageWorld({
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(105% 88% at 54% 44%, rgba(5,6,8,0.14) 18%, rgba(5,6,8,0.68) 86%)",
+                "radial-gradient(105% 88% at 54% 44%, rgb(var(--c-page) / 0) 18%, rgb(var(--c-page) / 0.55) 86%)",
             }}
           />
         </div>
@@ -321,9 +315,7 @@ export default function PassageWorld({
                 className="group flex items-center gap-3"
               >
                 <span
-                  className={`f-mono transition-opacity duration-300 ${
-                    active ? "opacity-100" : "opacity-0 group-hover:opacity-80"
-                  }`}
+                  className="f-mono rounded-full bg-surface/85 px-2 py-0.5 opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                   style={active ? { color: wpColor } : undefined}
                 >
                   {wp.label}
@@ -332,7 +324,7 @@ export default function PassageWorld({
                   className="block h-px transition-all duration-500"
                   style={{
                     width: active ? 34 : 14,
-                    background: active ? wpColor : "rgba(237,233,224,0.45)",
+                    background: active ? wpColor : "rgb(var(--c-fg) / 0.45)",
                   }}
                 />
               </button>
@@ -347,7 +339,7 @@ export default function PassageWorld({
           className="pointer-events-none fixed inset-x-4 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-30 flex justify-center lg:hidden"
           aria-label="Passage sections"
         >
-          <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-white/10 bg-[#050608]/72 px-3 py-1.5 backdrop-blur-md">
+          <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-fg/10 bg-surface/75 px-3 py-1.5 backdrop-blur-md">
             <span
               className="font-mono text-[9px] uppercase tracking-[0.2em]"
               style={{ color: accent }}
@@ -356,7 +348,7 @@ export default function PassageWorld({
               {String(Math.max(1, waypoints.findIndex((w) => w.id === activeId) + 1)).padStart(2, "0")} ·{" "}
               {waypoints.find((w) => w.id === activeId)?.label || waypoints[0]?.label}
             </span>
-            <span className="h-2.5 w-px bg-white/15" aria-hidden="true" />
+            <span className="h-2.5 w-px bg-fg/15" aria-hidden="true" />
             <div className="flex items-center gap-1.5">
               {waypoints.map((wp) => {
                 const active = activeId === wp.id;
@@ -375,7 +367,7 @@ export default function PassageWorld({
                       className="block h-[2px] rounded-full transition-all duration-300"
                       style={{
                         width: active ? 20 : 8,
-                        background: active ? wpColor : "rgba(237,233,224,0.34)",
+                        background: active ? wpColor : "rgb(var(--c-fg) / 0.34)",
                       }}
                     />
                   </button>

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
@@ -98,23 +100,23 @@ export default function StudioCursor() {
           width: isProject ? 66 : isInteractive ? 38 : 26,
           height: isProject ? 66 : isInteractive ? 38 : 26,
           borderColor: isProject
-            ? "rgba(216, 192, 138, 0.85)"
+            ? "rgb(var(--c-fg) / 0.85)"
             : isInteractive
-              ? "rgba(216, 192, 138, 0.6)"
-              : "rgba(237, 233, 224, 0.28)",
-          backgroundColor: isProject ? "rgba(7, 8, 10, 0.72)" : "transparent",
+              ? "rgb(var(--c-fg) / 0.6)"
+              : "rgb(var(--c-fg) / 0.28)",
+          backgroundColor: isProject ? "rgb(var(--c-fg) / 0.92)" : "transparent",
           backdropFilter: isProject ? "blur(6px)" : "none",
         }}
       >
         {isProject && (
-          <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#D8C08A]">
+          <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-page">
             Open
           </span>
         )}
       </div>
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#D8C08A]"
+        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-fg"
         style={{
           opacity: isProject ? 0 : 0.9,
           transition: "opacity 150ms ease-out",
