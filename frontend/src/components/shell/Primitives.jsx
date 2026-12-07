@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { A, ratio } from "@/data/assets";
@@ -11,16 +13,16 @@ export const Logo = ({ className = "h-8 w-8" }) => (
   <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
     <path
       d="M14 54V26C14 15.5066 22.0589 7 32 7C41.9411 7 50 15.5066 50 26V54"
-      stroke="var(--acc, #D8C08A)"
+      stroke="var(--acc, #0e0f12)"
       strokeWidth="2.5"
     />
     <path
       d="M23 47V20H34.5C38.6421 20 42 23.134 42 27C42 29.7547 40.2923 32.1387 37.8135 33.2747C40.8407 34.3075 43 37.0493 43 40.25C43 44.2541 39.6421 47 35.5 47H23Z"
-      stroke="var(--ink, #EDE9E0)"
+      stroke="var(--ink, #1f2329)"
       strokeWidth="2.5"
       strokeLinejoin="round"
     />
-    <line x1="23" y1="33.5" x2="36" y2="33.5" stroke="var(--acc, #D8C08A)" strokeWidth="2.5" />
+    <line x1="23" y1="33.5" x2="36" y2="33.5" stroke="var(--acc, #0e0f12)" strokeWidth="2.5" />
   </svg>
 );
 
@@ -162,7 +164,7 @@ export const FadeUp = ({ children, delay = 0, className = "", style }) => {
 /** Editorial pill link with directional arrow micro-interaction and subtle magnetic pull. */
 export const ArrowLink = ({ to, href, onClick, children, testid, className = "" }) => {
   const inner = (
-    <span className="group inline-flex items-center gap-3 rounded-full border border-[var(--acc)] bg-[color-mix(in_srgb,var(--acc)_10%,transparent)] px-5 py-2.5 text-sm font-medium tracking-wide text-[var(--ink)] transition-all duration-300 hover:bg-[var(--acc)] hover:text-[#070809]">
+    <span className="group inline-flex items-center gap-3 rounded-full border border-[var(--acc)] bg-[color-mix(in_srgb,var(--acc)_10%,transparent)] px-5 py-2.5 text-sm font-medium tracking-wide text-[var(--ink)] transition-all duration-300 hover:bg-[var(--acc)] hover:text-page">
       <span>{children}</span>
       <ArrowUpRight
         size={16}
@@ -191,7 +193,7 @@ export const ArrowLink = ({ to, href, onClick, children, testid, className = "" 
   }
   return (
     <Magnetic>
-      <Link to={to} data-testid={testid} className={`inline-block ${className}`}>
+      <Link href={to} data-testid={testid} className={`inline-block ${className}`}>
         {inner}
       </Link>
     </Magnetic>

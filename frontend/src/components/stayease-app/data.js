@@ -1,0 +1,170 @@
+// Sample content for the StayEase interactive prototype (illustrative data, not live listings).
+
+export const CATEGORIES = [
+  { id: "all", label: "All" },
+  { id: "hotel", label: "Hotels" },
+  { id: "pg", label: "PGs" },
+  { id: "hostel", label: "Hostels" },
+  { id: "apartment", label: "Apartments" },
+  { id: "villa", label: "Villas" },
+  { id: "homestay", label: "Homestays" },
+];
+
+export const STAYS = [
+  {
+    id: "dar-noor",
+    name: "Dar Noor Courtyard",
+    category: "hotel",
+    kind: "Boutique hotel",
+    unit: "room",
+    city: "Jaipur",
+    area: "Old City",
+    rating: 4.92,
+    reviews: 214,
+    price: 6400,
+    photos: ["se_hotel", "se_twin", "se_studio"],
+    host: "Ayesha",
+    amenities: ["Wi-Fi", "Breakfast", "Pool", "Air conditioning", "Workspace", "Parking"],
+    options: [
+      { id: "queen", name: "Courtyard Queen", spec: "1 queen bed · 28 m²", delta: 0 },
+      { id: "suite", name: "Terrace Suite", spec: "King bed · private terrace", delta: 3200 },
+    ],
+    review: { name: "Rhea", text: "Quiet courtyard mornings and genuinely warm staff. Felt like a home, not a hotel." },
+  },
+  {
+    id: "elm-pg",
+    name: "Elm Street Co-Living",
+    category: "pg",
+    kind: "PG & co-living",
+    unit: "bed",
+    city: "Bengaluru",
+    area: "Indiranagar",
+    rating: 4.81,
+    reviews: 96,
+    price: 950,
+    photos: ["se_pg", "se_twin", "se_studio"],
+    host: "Karthik",
+    amenities: ["Wi-Fi", "Meals", "Laundry", "Housekeeping", "Lockers", "Power backup"],
+    options: [
+      { id: "twin", name: "Twin sharing", spec: "1 bed · study desk", delta: 0 },
+      { id: "single", name: "Private single", spec: "1 bed · attached bath", delta: 650 },
+    ],
+    review: { name: "Rohan", text: "Fast Wi-Fi, clean rooms and meals that actually taste like home." },
+  },
+  {
+    id: "canal",
+    name: "Canal Terrace Residence",
+    category: "apartment",
+    kind: "Serviced apartment",
+    unit: "unit",
+    city: "Mumbai",
+    area: "Bandra West",
+    rating: 4.95,
+    reviews: 61,
+    price: 8900,
+    photos: ["se_apartment", "se_studio", "se_townhouse"],
+    host: "Meera",
+    amenities: ["Wi-Fi", "Full kitchen", "Washer", "Workspace", "Self check-in", "Terrace"],
+    options: [
+      { id: "1bhk", name: "1BHK corner", spec: "52 m² · up to 2 guests", delta: 0 },
+      { id: "2bhk", name: "2BHK panoramic", spec: "84 m² · up to 4 guests", delta: 3600 },
+    ],
+    review: { name: "Ananya", text: "Evening skyline light, a proper kitchen and zero friction checking in." },
+  },
+  {
+    id: "cove",
+    name: "Cove Stone Villa",
+    category: "villa",
+    kind: "Entire villa",
+    unit: "property",
+    city: "Goa",
+    area: "Assagao",
+    rating: 4.97,
+    reviews: 132,
+    price: 18400,
+    photos: ["se_villa", "se_apartment", "se_studio"],
+    host: "Luis",
+    amenities: ["Private pool", "Chef on call", "Wi-Fi", "Garden", "Parking", "Air conditioning"],
+    options: [{ id: "villa", name: "Entire villa", spec: "4 bedrooms · 8 guests", delta: 0 }],
+    review: { name: "Kabir", text: "The pool at sunset is worth the trip alone. Flawless from booking to checkout." },
+  },
+  {
+    id: "pine",
+    name: "Pine Ridge Homestay",
+    category: "homestay",
+    kind: "Homestay",
+    unit: "room",
+    city: "Manali",
+    area: "Old Manali",
+    rating: 4.88,
+    reviews: 78,
+    price: 3200,
+    photos: ["se_homestay", "se_twin", "se_studio"],
+    host: "Tenzin",
+    amenities: ["Breakfast", "Mountain view", "Heater", "Wi-Fi", "Bonfire", "Parking"],
+    options: [
+      { id: "valley", name: "Valley room", spec: "Queen bed · balcony", delta: 0 },
+      { id: "attic", name: "Attic loft", spec: "2 beds · skylight", delta: 900 },
+    ],
+    review: { name: "Isha", text: "Woke up to the valley every morning. Tenzin's breakfasts are legendary." },
+  },
+  {
+    id: "loft",
+    name: "Nomad Loft Hostel",
+    category: "hostel",
+    kind: "Hostel",
+    unit: "bed",
+    city: "Pondicherry",
+    area: "White Town",
+    rating: 4.76,
+    reviews: 301,
+    price: 780,
+    photos: ["se_twin", "se_pg", "se_studio"],
+    host: "Nila",
+    amenities: ["Wi-Fi", "Lockers", "Café", "Bike rental", "Laundry", "Common lounge"],
+    options: [
+      { id: "dorm", name: "6-bed dorm", spec: "Bunk · privacy curtain", delta: 0 },
+      { id: "pod", name: "Private pod", spec: "1 bed · reading light", delta: 520 },
+    ],
+    review: { name: "Arjun", text: "Great people, spotless pods and the best café in the neighbourhood." },
+  },
+  {
+    id: "row",
+    name: "Heritage Row House",
+    category: "homestay",
+    kind: "Townhouse rooms",
+    unit: "room",
+    city: "Kochi",
+    area: "Fort Kochi",
+    rating: 4.9,
+    reviews: 57,
+    price: 4100,
+    photos: ["se_townhouse", "se_studio", "se_twin"],
+    host: "Mary",
+    amenities: ["Breakfast", "Wi-Fi", "Courtyard", "Air conditioning", "Bicycles", "Library"],
+    options: [{ id: "garden", name: "Garden room", spec: "Queen bed · courtyard view", delta: 0 }],
+    review: { name: "Sana", text: "Every corner has a story. Mary made us feel like family." },
+  },
+];
+
+export const findStay = (id) => STAYS.find((s) => s.id === id) || STAYS[0];
+
+export const formatINR = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+
+/** Owner hub: properties the host manages, with deterministic occupancy (b = booked, a = available, x = blocked). */
+export const HOST_PROPERTIES = [
+  { id: "elm-pg", name: "Elm Street Co-Living", unitLabel: "Beds", cells: "bbabbbaxbbabbbab", price: 950 },
+  { id: "dar-noor", name: "Dar Noor Courtyard", unitLabel: "Rooms", cells: "babbaabbbbab", price: 6400 },
+  { id: "canal", name: "Canal Terrace", unitLabel: "Units", cells: "baxbbab", price: 8900 },
+];
+
+export const TODAY = [
+  { name: "Priya Nair", detail: "Check-in · Bed 4 · 3 nights", type: "in" },
+  { name: "Daniel Ross", detail: "Check-out · Room 2", type: "out" },
+  { name: "Vikram S.", detail: "Check-in · Bed 11 · 1 month", type: "in" },
+];
+
+export const INITIAL_TRIPS = [
+  { id: "SE-4821", stayId: "dar-noor", option: "Courtyard Queen", dates: "12 – 15 Jan", nights: 3, guests: 2, total: 21120, status: "upcoming" },
+  { id: "SE-3907", stayId: "pine", option: "Valley room", dates: "4 – 7 Oct", nights: 3, guests: 2, total: 10560, status: "past" },
+];
